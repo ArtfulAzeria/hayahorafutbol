@@ -30,12 +30,12 @@ if blocked_ips > 0:
 
     client = Client()
     client.login(os.getenv('USERNAME_DEV'), os.getenv('PASSWORD_DEV'))
-    client.send_image(
+    print(client.send_image(
         text=f'Direcciones IP actualmente bloqueadas: {blocked_ips}',
         image=img,
         image_aspect_ratio=aspect_ratio,
         image_alt=f'Direcciones IP actualmente bloqueadas: {blocked_ips}',
-    )
+    ))
 
 if os.path.isfile("image.png"):
     os.remove("image.png")
