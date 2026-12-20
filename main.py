@@ -9,7 +9,7 @@ load_dotenv()
 res = requests.get('https://hayahora.futbol/estado/blocked-any.txt')
 blocked_ips = int(res.text.count('.')/3)
 
-if blocked_ips > 0:
+if blocked_ips >= 10:
     def create_image(size, bgColor, message, font, fontColor):
         W, H = size
         image = Image.new('RGB', size, bgColor)
